@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | NexusDrive</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📁</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ---------- GLOBAL ---------- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+        :root {
+          --primary: #3498db;
+          --secondary: #2c3e50;
+          --accent: #9b59b6;
+          --success: #2ecc71;
+          --danger: #e74c3c;
+          --dark: #1a252f;
+          --light: #ecf0f1;
+          --gradient-primary: linear-gradient(135deg, #3498db, #2c3e50);
+          --gradient-accent: linear-gradient(135deg, #9b59b6, #3498db);
+          --glass: rgba(255, 255, 255, 0.9);
+          --glass-border: rgba(255, 255, 255, 0.25);
+        }
+        body {
+          background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(52, 73, 94, 0.85)), 
+                      url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+          background-size: cover;
+          background-position: center;
+          background-attachment: fixed;
+          color: var(--dark);
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .container {
+          width: 100%;
+          max-width: 1200px;
+          margin-top: 100px;
+          position: relative;
+          z-index: 2;
+          transition: all 0.6s ease;
+          padding: 0 20px;
+        }
+
+        /* ---------- NAVBAR ---------- */
+        nav {
+          position: fixed;
+          top: 0; left: 0;
+          width: 100%;
+          background: rgba(255, 255, 255, 0.95);
+          backdrop-filter: blur(10px);
+          border-bottom: 1px solid rgba(0,0,0,0.1);
+          box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+          z-index: 10;
+          padding: 15px 40px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          transition: all 0.4s ease;
+        }
+        nav .logo {
+          display: flex;
+          align-items: center;
+          font-size: 28px;
+          font-weight: 700;
+          color: var(--secondary);
+        }
+        nav .logo i {
+          background: var(--gradient-primary);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          margin-right: 10px;
+        }
+        nav .nav-links {
+          display: flex;
+          gap: 30px;
+          align-items: center;
+        }
+        nav .nav-links a {
+          text-decoration: none;
+          color: var(--secondary);
+          font-weight: 500;
+          position: relative;
+          transition: color 0.3s ease;
+          padding: 8px 0;
+        }
+
+        nav .nav-links a::after {
+          content: '';
+          position: absolute;
+          left: 0; bottom: 0;
+          width: 100%; height: 3px;
+          background: var(--gradient-primary);
+          border-radius: 3px;
+          transform: scaleX(0);
+          transform-origin: right;
+          transition: transform 0.4s ease-in-out;
+        }
+        nav .nav-links a:hover::after {
+          transform: scaleX(1);
+          transform-origin: left;
+        }
+        nav .nav-links a:hover {
+          color: var(--primary);
+        }
+        nav .nav-links a.active {
+          color: var(--primary);
+        }
+        nav .nav-links a.active::after {
+          transform: scaleX(1);
+        }
+
+        /* ---------- AVATAR ---------- */
+        .user-avatar {
+          width: 45px; height: 45px; border-radius: 50%;
+          background: var(--gradient-primary);
+          display: flex; align-items: center; justify-content: center;
+          font-weight: bold;
+          font-size: 18px;
+          color: white;
+          box-shadow: 0 0 10px rgba(52, 152, 219, 0.5);
+          transition: all 0.3s ease;
+          cursor: pointer;
+        }
+        .user-avatar:hover {
+          transform: scale(1.05);
+          box-shadow: 0 0 15px rgba(52, 152, 219, 0.7);
+        }
+
+        /* ---------- CONTACT SECTION ---------- */
+        .contact-section {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 40px;
+          margin-bottom: 40px;
+        }
+        
+        .contact-info {
+          background: var(--glass);
+          border: 1px solid var(--glass-border);
+          border-radius: 12px;
+          padding: 40px;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+          transition: all 0.3s ease;
+        }
+        
+        .contact-info:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .contact-form {
+          background: var(--glass);
+          border: 1px solid var(--glass-border);
+          border-radius: 12px;
+          padding: 40px;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+          transition: all 0.3s ease;
+        }
+        
+        .contact-form:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section-title {
+          font-size: 2rem;
+          margin-bottom: 30px;
+          color: var(--secondary);
+          text-align: center;
+        }
+        
+        .contact-methods {
+          display: flex;
+          flex-direction: column;
+          gap: 25px;
+        }
+        
+        .contact-method {
+          display: flex;
+          align-items: flex-start;
+          gap: 15px;
+          padding: 20px;
+          background: rgba(255, 255, 255, 0.7);
+          border-radius: 10px;
+          transition: all 0.3s ease;
+        }
+        
+        .contact-method:hover {
+          transform: translateX(5px);
+          background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .contact-icon {
+          width: 50px;
+          height: 50px;
+          border-radius: 10px;
+          background: var(--gradient-primary);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-size: 20px;
+          flex-shrink: 0;
+        }
+        
+        .contact-details h3 {
+          margin-bottom: 5px;
+          color: var(--secondary);
+        }
+        
+        .contact-details p {
+          color: #666;
+          margin-bottom: 5px;
+        }
+        
+        .contact-link {
+          color: var(--primary);
+          text-decoration: none;
+          font-weight: 500;
+          transition: color 0.3s;
+        }
+        
+        .contact-link:hover {
+          color: var(--accent);
+        }
+        
+        /* ---------- FORM STYLES ---------- */
+        .form-group {
+          margin-bottom: 20px;
+        }
+        
+        .form-label {
+          display: block;
+          margin-bottom: 8px;
+          font-weight: 600;
+          color: var(--secondary);
+        }
+        
+        .form-input, .form-textarea {
+          width: 100%;
+          padding: 12px 15px;
+          border: 1px solid #ddd;
+          border-radius: 6px;
+          font-size: 16px;
+          transition: all 0.3s;
+          background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-input:focus, .form-textarea:focus {
+          outline: none;
+          border-color: var(--primary);
+          box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .form-textarea {
+          min-height: 120px;
+          resize: vertical;
+        }
+        
+        .submit-btn {
+          background: var(--gradient-primary);
+          border: none;
+          padding: 14px 30px;
+          border-radius: 6px;
+          font-weight: 600;
+          color: white;
+          transition: all 0.3s;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          cursor: pointer;
+          width: 100%;
+          font-size: 16px;
+        }
+        
+        .submit-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .submit-btn:active {
+          transform: translateY(0);
+        }
+        
+        /* ---------- FAQ SECTION ---------- */
+        .faq-section {
+          background: var(--glass);
+          border: 1px solid var(--glass-border);
+          border-radius: 12px;
+          padding: 40px;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+          margin-bottom: 40px;
+        }
+        
+        .faq-item {
+          margin-bottom: 20px;
+          border-bottom: 1px solid #eee;
+          padding-bottom: 20px;
+        }
+        
+        .faq-question {
+          font-weight: 600;
+          color: var(--secondary);
+          margin-bottom: 10px;
+          cursor: pointer;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+        
+        .faq-answer {
+          color: #666;
+          line-height: 1.6;
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+          max-height: 200px;
+        }
+        
+        .faq-toggle {
+          color: var(--primary);
+          transition: transform 0.3s;
+        }
+        
+        .faq-item.active .faq-toggle {
+          transform: rotate(180deg);
+        }
+        
+        /* ---------- MAP SECTION ---------- */
+        .map-section {
+          background: var(--glass);
+          border: 1px solid var(--glass-border);
+          border-radius: 12px;
+          padding: 40px;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+          margin-bottom: 40px;
+          text-align: center;
+        }
+        
+        .map-placeholder {
+          background: rgba(255, 255, 255, 0.7);
+          border-radius: 10px;
+          padding: 60px 20px;
+          margin-top: 20px;
+          color: #666;
+        }
+        
+        .map-placeholder i {
+          font-size: 50px;
+          margin-bottom: 15px;
+          color: var(--primary);
+        }
+        
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+          nav .nav-links { display: none; }
+          .contact-section { grid-template-columns: 1fr; }
+          .contact-method { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo"><i class="fas fa-cloud"></i>&nbsp;NexusDrive</div>
+    <div class="nav-links">
+        <a href="/frontend/index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="/frontend/upload.html"><i class="fas fa-file"></i> My Files</a>
+        <a href="/frontend/about.html"><i class="fas fa-info-circle"></i> About</a>
+        <a href="/frontend/contact.html" class="active"><i class="fas fa-envelope"></i> Contact</a>
+    </div>
+    <div class="user-avatar">VA</div>
+</nav>
+
+<div class="container">
+    <!-- CONTACT SECTION -->
+    <div class="contact-section">
+        <div class="contact-info">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Our Office</h3>
+                        <p>123 Cloud Street</p>
+                        <p>San Francisco, CA 94105</p>
+                        <p>United States</p>
+                    </div>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Phone</h3>
+                        <p>+1 (555) 123-4567</p>
+                        <p>Mon - Fri, 9:00 AM - 6:00 PM PST</p>
+                    </div>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Email</h3>
+                        <p><a href="mailto:support@nexusdrive.com" class="contact-link">support@nexusdrive.com</a></p>
+                        <p><a href="mailto:info@nexusdrive.com" class="contact-link">info@nexusdrive.com</a></p>
+                    </div>
+                </div>
+                
+                <div class="contact-method">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h3>Support Hours</h3>
+                        <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                        <p>Saturday: 10:00 AM - 4:00 PM</p>
+                        <p>Sunday: Closed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="contact-form">
+            <h2 class="section-title">Send Us a Message</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label class="form-label" for="name">Full Name</label>
+                    <input type="text" id="name" class="form-input" placeholder="Enter your full name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="Enter your email address" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="subject">Subject</label>
+                    <input type="text" id="subject" class="form-input" placeholder="What is this regarding?" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="message">Message</label>
+                    <textarea id="message" class="form-textarea" placeholder="Tell us how we can help you..." required></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- FAQ SECTION -->
+    <div class="faq-section">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-question">
+                    How secure is my data with NexusDrive?
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    Your data is protected with enterprise-grade 256-bit encryption, both in transit and at rest. We employ multi-factor authentication, regular security audits, and comply with global data protection standards to ensure your files remain secure and private.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    What is the maximum file size I can upload?
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    With our free plan, you can upload files up to 2GB in size. Premium users enjoy increased limits up to 10GB per file. For enterprise customers, we offer custom solutions with even higher limits.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Can I access my files offline?
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    Yes! Our desktop and mobile applications allow you to mark files and folders for offline access. These files will be automatically synced when you're online and available for viewing and editing when you're offline.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    How do I upgrade my storage plan?
+                    <i class="fas fa-chevron-down faq-toggle"></i>
+                </div>
+                <div class="faq-answer">
+                    You can upgrade your storage plan at any time from your account settings. We offer flexible monthly and annual plans. If you need assistance, our support team is available to help you choose the right plan for your needs.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MAP SECTION -->
+    <div class="map-section">
+        <h2 class="section-title">Visit Our Office</h2>
+        <p>Come visit us at our headquarters in San Francisco. We'd love to meet you in person!</p>
+        <div class="map-placeholder">
+            <i class="fas fa-map-marked-alt"></i>
+            <h3>Interactive Map</h3>
+            <p>123 Cloud Street, San Francisco, CA 94105</p>
+            <p>In a real implementation, this would display an interactive map</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- FORM SUBMISSION ----------
+    const contactForm = document.getElementById('contactForm');
+    
+    contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form values
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value;
+        
+        // In a real application, you would send this data to a server
+        // For this demo, we'll just show a success message
+        alert(`Thank you, ${name}! Your message has been sent successfully. We'll get back to you at ${email} as soon as possible.`);
+        
+        // Reset the form
+        contactForm.reset();
+    });
+    
+    // ---------- FAQ TOGGLE ----------
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        
+        question.addEventListener('click', () => {
+            // Close all other FAQ items
+            faqItems.forEach(otherItem => {
+                if (otherItem !== item) {
+                    otherItem.classList.remove('active');
+                }
+            });
+            
+            // Toggle current item
+            item.classList.toggle('active');
+        });
+    });
+    
+    // ---------- FORM VALIDATION ----------
+    const formInputs = document.querySelectorAll('.form-input, .form-textarea');
+    
+    formInputs.forEach(input => {
+        input.addEventListener('blur', () => {
+            if (input.value.trim() === '') {
+                input.style.borderColor = '#e74c3c';
+            } else {
+                input.style.borderColor = '#ddd';
+            }
+        });
+        
+        input.addEventListener('focus', () => {
+            input.style.borderColor = '#3498db';
+        });
+    });
+</script>
+
+</body>
+</html>
